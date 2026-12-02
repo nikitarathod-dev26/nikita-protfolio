@@ -7,13 +7,11 @@ function toggleDropdown() {
 window.onclick = function(e) {
     if (!e.target.matches('.hamburger-btn')) {
         const menu = document.getElementById("dropdownMenu");
-        if (menu && menu.style.display === "block") {
-            menu.style.display = "none";
-        }
+        if (menu && menu.style.display === "block") menu.style.display = "none";
     }
 };
 
-// २. Home किंवा My Journey वर क्लिक केल्यावर डाव्या कार्डवर स्क्रोल करणे
+// २. Home / My Journey नेव्हिगेशन
 function switchMainView(view) {
     const leftCard = document.getElementById("leftCard");
     leftCard.scrollIntoView({ behavior: "smooth" });
@@ -23,23 +21,19 @@ function switchMainView(view) {
     }
 }
 
-// ३. उजव्या कार्डमधील टॅब्स बदलणे (Practice / Notes / Message)
+// ३. उजव्या कार्डमधील टॅब्स बदलणे
 function openRightTab(tabName) {
     document.getElementById("dropdownMenu").style.display = "none";
-    
-    document.getElementById("view-practice").style.display = "none";
-    document.getElementById("view-notes").style.display = "none";
-    document.getElementById("view-support").style.display = "none";
-
-    document.getElementById("tab-practice").classList.remove("active");
-    document.getElementById("tab-notes").classList.remove("active");
-    document.getElementById("tab-support").classList.remove("active");
-
+    const tabs = ['practice', 'speaking', 'notes', 'support'];
+    tabs.forEach(t => {
+        document.getElementById("view-" + t).style.display = "none";
+        document.getElementById("tab-" + t).classList.remove("active");
+    });
     document.getElementById("view-" + tabName).style.display = "block";
     document.getElementById("tab-" + tabName).classList.add("active");
 }
 
-// ४. Checklist टास्क पूर्ण झाल्यावर टिक करणे
+// ४. Checklist टास्क टिक करणे
 function toggleTask(row) {
     const cb = row.querySelector("input");
     const span = row.querySelector("span");
@@ -47,25 +41,39 @@ function toggleTask(row) {
     span.classList.toggle("done-text", cb.checked);
 }
 
-// ५. क्विझ डेटा आणि लॉजिक (Korean, Python & English)
-const quizList = [
-    { 
-        q: "1. [Korean] What does '감사합니다' (Gamsahamnida) mean?", 
-        opts: ["Hello", "Thank You", "Goodbye"], 
-        ans: "Thank You" 
-    },
-    { 
-        q: "2. [Python] Which brackets are used for a Tuple?", 
-        opts: ["[ ]", "{ }", "( )"], 
-        ans: "( )" 
-    },
-    { 
-        q: "3. [English] Identify the correct verb: 'Nikita ___ coding daily.'", 
-        opts: ["practice", "practices", "practicing"], 
-        ans: "practices" 
-    }
-];
+// ५. Stroop Color Game लॉजिक
+const stroopWords = ["YELLOW", "BLACK", "RED", "GREEN", "BLUE"];
+const stroopColors = ["#2563eb", "#16a34a", "#dc2626", "#0f172a", "#d97706"];
 
+function nextStroopWord() {
+    const el = document.getElementById("stroopWord");
+    const w = stroopWords[Math.floor(Math.random() * stroopWords.length)];
+    const c = stroopColors[Math.floor(Math.random() * stroopColors.length)];
+    el.textContent = w;
+    el.style.color = c;
+}
+
+// ६. ५ इंग्रजी निबंध वाचन लॉजिक
+const articles = {
+    india: "<strong>A Day in India:</strong> India is a beautiful and colorful country with a rich culture, different traditions, and amazing places to visit. Every part of India has something special to offer. Traveling helps us learn about different cultures, meet new people, and understand the beauty of the world.",
+    listening: "<strong>The Art of Active Listening:</strong> Listening is not just about hearing words; it is about understanding feelings. When someone talks to you, put your phone away, make eye contact, and let them finish. Giving someone your full attention is the greatest gift you can offer.",
+    dream: "<strong>My Dream Life:</strong> Achieving dreams requires discipline, dedication, and patience. My dream life is about living a peaceful and meaningful life, supporting my family, learning continuously, and exploring the world with confidence.",
+    consistency: "<strong>The Power of Consistency:</strong> Success doesn't come from working hard for just one day. It comes from showing up every day. Read one page, learn five new words, or write code daily—small daily efforts create big results over time.",
+    communication: "<strong>Communication:</strong> Communication means talking, listening, reading, and writing clearly. Good communication helps us work, study, and build confidence. Speak to express yourself, and listen to understand others."
+};
+
+function readTopic(key) {
+    const box = document.getElementById("articleBox");
+    box.style.display = "block";
+    box.innerHTML = articles[key];
+}
+
+// ७. क्विझ लॉजिक
+const quizList = [
+    { q: "1. [Korean] What does '감사합니다' (Gamsahamnida) mean?", opts: ["Hello", "Thank You", "Goodbye"], ans: "Thank You" },
+    { q: "2. [Preposition] She goes ___ school daily.", opts: ["at", "to", "on"], ans: "to" },
+    { q: "3. [Python] Which brackets are used for a Tuple?", opts: ["[ ]", "{ }", "( )"], ans: "( )" }
+];
 let currentIdx = 0;
 let quizScore = 0;
 
@@ -73,7 +81,6 @@ function loadQuiz() {
     const qText = document.getElementById("qText");
     const qOpts = document.getElementById("qOptions");
     const qRes = document.getElementById("qResult");
-    
     if (!qText) return;
     qOpts.innerHTML = "";
     qRes.textContent = "";
@@ -81,7 +88,6 @@ function loadQuiz() {
     if (currentIdx < quizList.length) {
         const item = quizList[currentIdx];
         qText.textContent = item.q;
-        
         item.opts.forEach(opt => {
             const btn = document.createElement("button");
             btn.className = "quiz-opt";
@@ -106,11 +112,9 @@ function loadQuiz() {
         qRes.textContent = `Final Score: ${quizScore} / ${quizList.length}`;
     }
 }
-
-// पेज लोड होताच क्विझ सुरू करणे
 loadQuiz();
 
-// ६. मेसेज फॉर्म लॉजिक
+// ८. मेसेज फॉर्म लॉजिक
 function setTopic(topic) {
     document.getElementById("topicInput").value = "Focus: " + topic;
 }
@@ -134,31 +138,5 @@ function postMessage() {
     document.getElementById("visitorName").value = "";
     document.getElementById("visitorMsg").value = "";
     document.getElementById("topicInput").value = "";
-    alert("Thank you! Your message has been added to Nikita's page.");
-}
-
-// ७. Stroop Color Game लॉजिक
-const words = ["YELLOW", "BLACK", "RED", "GREEN", "BLUE"];
-const colors = ["blue", "green", "red", "black", "orange"];
-
-function nextStroopWord() {
-    const wordEl = document.getElementById("stroopWord");
-    // रँडम शब्द आणि रँडम रंग निवडणे
-    const randomWord = words[Math.floor(Math.random() * words.length)];
-    const randomColor = colors[Math.floor(Math.random() * colors.length)];
-    
-    wordEl.textContent = randomWord;
-    wordEl.style.color = randomColor;
-}
-
-// ८. English Reading निबंध दाखवण्याचे लॉजिक
-function showArticle(topic) {
-    const display = document.getElementById("articleDisplay");
-    if (topic === "india") {
-        display.textContent = "India is a beautiful and colorful country with a rich culture, different traditions, and amazing places to visit. Traveling helps us learn about different cultures and meet new people.";
-    } else if (topic === "listening") {
-        display.textContent = "Listening is not just about hearing words; it is about understanding feelings. Put your phone away, make eye contact, and give someone your full attention.";
-    } else if (topic === "consistency") {
-        display.textContent = "Success doesn't come from working hard for just one day. It comes from showing up every day. Small daily efforts create a big difference over time.";
-    }
+    alert("Thank you! Your message has been added.");
 }
