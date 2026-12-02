@@ -3,50 +3,187 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nikita's Smart Study & Quiz Hub</title>
+    <title>Nikita | Coding, English & Korean Learning Portfolio</title>
+    <!-- CSS फाईल जोडली आहे -->
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <!-- Header -->
-    <header>
-        <h1>Nikita's Smart Study & Quiz Hub</h1>
-        <p>Welcome Nikita! Track your daily study goals and test your coding skills.</p>
-    </header>
+    <!-- १. नेव्हिगेशन बार -->
+    <nav>
+        <div class="nav-brand">
+            <div class="nav-avatar">N</div>
+            <span>Nikita</span>
+        </div>
 
-    <main>
-        <!-- Step १: Daily Study To-Do Tracker -->
-        <section id="todo-section">
-            <h2>1. Daily Study & Coding Tracker</h2>
-            <div>
-                <input type="text" id="task-input" placeholder="Enter your study task (e.g., Practice Python Lists)">
-                <button id="add-task-btn">Add Task</button>
+        <div class="nav-links">
+            <a onclick="switchMainView('home')">Home</a>
+            <a onclick="switchMainView('journey')">My Journey</a>
+            <div class="hamburger-btn" onclick="toggleDropdown()">☰</div>
+        </div>
+
+        <!-- तीन आडव्या रेषांचा मेनू -->
+        <div class="dropdown-menu" id="dropdownMenu">
+            <a onclick="openRightTab('practice')">🎯 Practice (Eng, Kor & Code)</a>
+            <a onclick="openRightTab('notes')">📚 Study Notes (Eng & Kor)</a>
+            <a onclick="openRightTab('support')">💌 Leave Encouragement</a>
+        </div>
+    </nav>
+
+    <!-- २. मुख्य बॅनर (Header / Hero Section) -->
+    <section class="hero-banner">
+        <h1>LEARN & GROW WITH <span>NIKITA</span></h1>
+        <p>Code Smartly. Speak Fluently. Dream Globally — My Journey from Maharashtra to South Korea!</p>
+        <div class="hero-tags">
+            <span class="hero-tag">💻 Full-Stack Web & Python</span>
+            <span class="hero-tag">🇰🇷 Korean Language (한국어)</span>
+            <span class="hero-tag">🗣️ English Fluency</span>
+            <span class="hero-tag">🎓 Aspiring GKS Scholar</span>
+        </div>
+    </section>
+
+    <!-- ३. मुख्य दोन कार्ड्स (Two-Column Layout) -->
+    <main class="main-wrapper">
+        
+        <!-- डावे कार्ड: About & My Journey -->
+        <div class="card" id="leftCard">
+            <h2>About Nikita 👋</h2>
+            <div class="about-text">
+                <p>Hi everyone! I'm <strong>Nikita</strong>, an 11th-grade Science student (Physics, Chemistry, and Mathematics) from Maharashtra, India. Coming from a dedicated farming background, I am passionate about technology, languages, and continuous self-improvement.</p>
+                <p>I am currently building my skills in <strong>Full-Stack Web Development (HTML, CSS, JavaScript)</strong> and <strong>Python</strong>. So far, I have built 5 web projects, and this interactive hub showcases my daily learning progress.</p>
+                <p>Alongside coding, I am actively learning the <strong>Korean language (Hangul)</strong> and perfecting my <strong>English communication</strong>. My ultimate goal is to achieve over 80% in my 12th-grade exams and earn the <strong>Global Korea Scholarship (GKS)</strong> to pursue engineering in South Korea! 🇰🇷✨</p>
             </div>
-            <ul id="task-list">
-                <!-- येथे नवीन टास्क दिसतील -->
-            </ul>
-        </section>
 
-        <hr>
+            <div class="skills-grid">
+                <span class="skill-pill">HTML5 & CSS3</span>
+                <span class="skill-pill">JavaScript</span>
+                <span class="skill-pill">Python Basics</span>
+                <span class="skill-pill">Hangul (14 Consonants, 10 Vowels)</span>
+                <span class="skill-pill">English Speaking</span>
+            </div>
 
-        <!-- विभाग २: Coding Quiz Game -->
-        <section id="quiz-section">
-            <h2>2. Quick Coding Quiz</h2>
-            <div id="quiz-container">
-                <p id="question-text">Question will appear here...</p>
-                <div id="options-container">
-                    <!-- येथे पर्याय (Buttons) दिसतील -->
+            <div class="supporters-section">
+                <h3>Recent Encouragement & Feedback 💙</h3>
+                <div class="supporter-list" id="messageList">
+                    <div class="supporter-item">
+                        <strong>Coding Mentor:</strong> Keep building projects like this, Nikita! Your dedication to Python and Web Development is inspiring.
+                    </div>
                 </div>
-                <p id="quiz-result"></p>
             </div>
-        </section>
+        </div>
+
+        <!-- उजवे कार्ड: Practice, Notes आणि Message -->
+        <div class="card">
+            <div class="tab-buttons">
+                <button class="tab-btn active" id="tab-practice" onclick="openRightTab('practice')">Practice</button>
+                <button class="tab-btn" id="tab-notes" onclick="openRightTab('notes')">Notes</button>
+                <button class="tab-btn" id="tab-support" onclick="openRightTab('support')">Message</button>
+            </div>
+
+            <!-- टॅब १: Practice -->
+            <div id="view-practice">
+                <h2>Daily Practice Hub 🎯</h2>
+                <p class="sub-text">Click tasks to mark complete or take the quick quiz below:</p>
+                
+                <div class="task-row" onclick="toggleTask(this)">
+                    <input type="checkbox"> <span><strong>English:</strong> 5-min mirror speaking practice</span>
+                </div>
+                <div class="task-row" onclick="toggleTask(this)">
+                    <input type="checkbox"> <span><strong>Korean:</strong> Practice Hangul reading & writing</span>
+                </div>
+                <div class="task-row" onclick="toggleTask(this)">
+                    <input type="checkbox"> <span><strong>Python:</strong> Practice Variables, Lists & Tuples</span>
+                </div>
+
+                <hr class="divider">
+
+                <h3>Quick Skill Quiz 🧠</h3>
+                <p id="qText" class="quiz-question"></p>
+                <div id="qOptions"></div>
+                <p id="qResult" class="quiz-feedback"></p>
+                <hr class="divider">
+
+<h3>Color Focus Game (Stroop Test) 🎨</h3>
+<p class="sub-text">Say the COLOR of the word, not the text! Click button to check:</p>
+<div id="stroopBox" class="stroop-card">
+    <span id="stroopWord" style="color: blue;">YELLOW</span>
+</div>
+<button class="primary-btn" onclick="nextStroopWord()">Next Color Word</button>
+
+            </div>
+
+            <!-- टॅब २: Notes -->
+            <div id="view-notes" style="display:none;">
+                <h2>Study Notes 📚</h2>
+                <div class="note-box">
+                    <strong>🇰🇷 Korean Essential Phrases:</strong><br>
+                    • 안녕하세요 (Annyeonghaseyo) – Hello<br>
+                    • 감사합니다 (Gamsahamnida) – Thank you<br>
+                    • 저는 니키타입니다 (Jeoneun Nikita-imnida) – I am Nikita<br>
+                    • 화이팅! (Hwaiting!) – You can do it!
+                </div>
+                <div class="note-box">
+                    <strong>🗣️ English Communication Tips:</strong><br>
+                    • Think in English before speaking.<br>
+                    • Use clear sentence structures: Subject + Verb + Object.<br>
+                    • Practice technical coding terms daily.
+                </div>
+                <div class="note-box">
+                    <strong>🐍 Python Quick Notes:</strong><br>
+                    • <code>List []</code> is mutable (changeable).<br>
+                    • <code>Tuple ()</code> is immutable (read-only).
+                </div>
+                <div class="note-box">
+    <strong>📌 Prepositions Quick Guide:</strong><br>
+    • <strong>AT:</strong> Exact place/time (at home, at midnight)<br>
+    • <strong>IN:</strong> Inside/longer periods (in India, in 2026)<br>
+    • <strong>ON:</strong> Surface/days & dates (on the table, on Monday)<br>
+    • <strong>WITH:</strong> Together/instrument (with friends, with a pen)<br>
+    • <strong>BETWEEN:</strong> Space separating two (between 9 and 10)
+</div>
+
+<div class="note-box">
+    <strong>📖 English Reading & Mirror Speaking Topics:</strong><br>
+    <button class="quiz-opt" onclick="showArticle('india')">1. A Day in India</button>
+    <button class="quiz-opt" onclick="showArticle('listening')">2. The Art of Active Listening</button>
+    <button class="quiz-opt" onclick="showArticle('consistency')">3. The Power of Consistency</button>
+    <p id="articleDisplay" style="margin-top:12px; font-style:italic; color:#334155;"></p>
+</div>
+
+            </div>
+
+            <!-- टॅब ३: Message -->
+            <div id="view-support" style="display:none;">
+                <h2>Encourage Nikita 💌</h2>
+                <p class="sub-text">Select a quick badge and leave a motivating note for my journey!</p>
+                
+                <div class="preset-pills">
+                    <div class="preset-pill" onclick="setTopic('Coding 💻')">Coding 💻</div>
+                    <div class="preset-pill" onclick="setTopic('Korean 🇰🇷')">Korean 🇰🇷</div>
+                    <div class="preset-pill" onclick="setTopic('GKS Goal 🎓')">GKS Goal 🎓</div>
+                </div>
+
+                <div class="form-group">
+                    <input type="text" id="topicInput" placeholder="Topic (e.g., Great Coding Project!)">
+                </div>
+                <div class="form-group">
+                    <input type="text" id="visitorName" placeholder="Your Name (e.g., Mam / Friend)">
+                </div>
+                <div class="form-group">
+                    <textarea id="visitorMsg" rows="3" placeholder="Say something nice..."></textarea>
+                </div>
+                <button class="primary-btn" onclick="postMessage()">Post Encouragement</button>
+            </div>
+        </div>
+
     </main>
 
-    <!-- फुटर विभाग -->
+    <!-- ४. footer -->
     <footer>
-        <p>Created by Nikita | Full-Stack Project (HTML, CSS, JS & Python)</p>
+        <p>Designed & Built by <strong>Nikita</strong> | HTML, CSS & JavaScript Portfolio</p>
     </footer>
 
+    <!-- JavaScript फाईल जोडली आहे -->
     <script src="script.js"></script>
 
 </body>
