@@ -4,7 +4,7 @@ Hi! I'm **Nikita**, an 11th-grade student from Maharashtra, India. I am learning
 
 ## 🚀 My Live Web Projects
 You can view all my live projects directly on my main portfolio website:
-👉 **Main Portfolio Link:** https://github.ionikita-protfolio
+👉 **Main Portfolio Link:** https://nikita-protfolio
 
 ### Projects Included in My Portfolio:
 1. **🌿 Niki's Mehndi Art** - Bridal & Traditional Mehndi Website
