@@ -1,22 +1,18 @@
-# 🌟 Nikita's Coding, English & Korean Learning Hub
+# 🌟 Nikita's Coding & Learning Portfolio
 
-Hi! I'm **Nikita**, an 11th-grade Science student from Maharashtra, India. I am passionate about **Full-Stack Web Development, Python Programming, and learning the Korean Language**, with a goal to earn the **Global Korea Scholarship (GKS)** and study in South Korea! 🇰🇷✨
+Hi! I'm **Nikita**, an 11th-grade student from Maharashtra, India. I am learning **HTML, CSS, JavaScript, Python, and the Korean Language**, with a dream to study Computer Science in **South Korea** 🇰🇷.
 
-## 🔗 Live Portfolio & Web Projects
-Click on the links below to explore my live websites hosted on GitHub Pages:
+## 🚀 My Live Web Projects
+You can view all my live projects directly on my main portfolio website:
+👉 **Main Portfolio Link:** https://github.io
 
-1. **🌟 Main Learning Hub & Portfolio:** https://github.io
-2. **🌿 Niki's Mehndi Art:** https://github.io
-3. **⚡ NexaCart Online Store:** https://github.io
-4. **🌿 AuraMart Lifestyle Store:** https://github.io
-5. **🌸 VogueVibe Fashion Hub:** https://github.io
-6. **🔥 FlameOnePage Template:** https://github.io
-7. **🏨 Hotel Royal Stay:** https://github.io
-
-## 🛠️ Skills & Tools
-- **Web Development:** HTML5, CSS3, JavaScript (DOM Manipulation & Dynamic Calculations)
-- **Programming:** Python (Variables, Lists, Tuples & Logic)
-- **Languages:** Marathi, Hindi, English, Korean (Hangul)
+### Projects Included in My Portfolio:
+1. **🌿 Niki's Mehndi Art** - Bridal & Traditional Mehndi Website
+2. **⚡ NexaCart Store** - Online Shopping E-Commerce UI
+3. **🌿 AuraMart Global** - Lifestyle & Smart Tech Store
+4. **🌸 VogueVibe Fashion** - Fashion & Skincare Hub
+5. **🔥 FlameOnePage** - Creative Business Portfolio Template
+6. **🏨 Hotel Royal Stay** - Luxury Hotel Booking Website with JS Price Calculator
 
 ---
-*Designed & Coded with dedication by **Nikita** 💻🚀*
+*Created with dedication by **Nikita** 💻✨*
