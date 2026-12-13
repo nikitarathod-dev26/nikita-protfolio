@@ -174,57 +174,41 @@
                 <button class="primary-btn" onclick="postMessage()">Post Encouragement</button>
             </div>
         </div>
-        <!-- My Live Projects Section -->
+<!-- My Live Projects Section (Smart Auto-Link Code) -->
 <section id="my-projects" style="padding: 40px 20px; max-width: 1100px; margin: auto; text-align: center;">
     <h2 style="font-size: 2rem; margin-bottom: 10px; color: #1e293b;">🚀 My Live Web Projects</h2>
     <p style="color: #64748b; margin-bottom: 30px;">Click on any project below to explore my live websites built with HTML, CSS & JavaScript!</p>
 
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; text-align: left;">
-        
-        <!-- Project 1: Niki's Mehndi Art -->
-        <div style="border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; background: #ffffff; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
-            <h3 style="margin-bottom: 8px; color: #0f172a;">🌿 Niki's Mehndi Art</h3>
-            <p style="font-size: 0.9rem; color: #475569; margin-bottom: 15px;">A traditional & bridal mehndi artistry showcase website with design categories and appointment booking.</p>
-            <a href="https://github.io" target="_blank" style="display: inline-block; padding: 8px 16px; background: #16a34a; color: white; text-decoration: none; border-radius: 6px; font-weight: bold;">View Live Website ↗</a>
-        </div>
+    <div id="projects-container" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; text-align: left;"></div>
 
-        <!-- Project 2: NexaCart -->
-        <div style="border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; background: #ffffff; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
-            <h3 style="margin-bottom: 8px; color: #0f172a;">⚡ NexaCart Store</h3>
-            <p style="font-size: 0.9rem; color: #475569; margin-bottom: 15px;">A smart online shopping e-commerce interface featuring fashion, electronics, deals, and cart functionality.</p>
-            <a href="https://github.io" target="_blank" style="display: inline-block; padding: 8px 16px; background: #2563eb; color: white; text-decoration: none; border-radius: 6px; font-weight: bold;">View Live Website ↗</a>
-        </div>
+    <script>
+        (function() {
+            const user = "nikitarathod-dev26";
+            const host = ".github.io/";
+            const projects = [
+                { title: "🌿 Niki's Mehndi Art", desc: "Bridal & traditional henna design showcase with appointment booking.", repo: "nikis-mehndi-art", color: "#16a34a" },
+                { title: "⚡ NexaCart Store", desc: "Online shopping interface with deals, categories, and cart system.", repo: "nexacart-store", color: "#2563eb" },
+                { title: "🌿 AuraMart Global", desc: "Lifestyle, eco-gardening, and smart tech e-commerce store.", repo: "auramart-shop", color: "#0d9488" },
+                { title: "🌸 VogueVibe Fashion", desc: "Trendy fashion hub featuring ethnic wear and skincare collections.", repo: "voguevibe-fashion", color: "#db2777" },
+                { title: "🔥 FlameOnePage", desc: "Sleek single-page creative portfolio template with smooth scrolling.", repo: "flame-template", color: "#ea580c" },
+                { title: "🏨 Hotel Royal Stay", desc: "Luxury resort booking website with instant JavaScript price calculation.", repo: "hotel-royal-stay", color: "#b45309" }
+            ];
 
-        <!-- Project 3: AuraMart -->
-        <div style="border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; background: #ffffff; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
-            <h3 style="margin-bottom: 8px; color: #0f172a;">🌿 AuraMart Global</h3>
-            <p style="font-size: 0.9rem; color: #475569; margin-bottom: 15px;">A modern lifestyle, eco-gardening, and smart tech online store built with clean navigation.</p>
-            <a href="https://github.io" target="_blank" style="display: inline-block; padding: 8px 16px; background: #0d9488; color: white; text-decoration: none; border-radius: 6px; font-weight: bold;">View Live Website ↗</a>
-        </div>
-
-        <!-- Project 4: VogueVibe -->
-        <div style="border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; background: #ffffff; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
-            <h3 style="margin-bottom: 8px; color: #0f172a;">🌸 VogueVibe Fashion</h3>
-            <p style="font-size: 0.9rem; color: #475569; margin-bottom: 15px;">A trendy fashion and lifestyle hub showcasing ethnic wear, western outfits, and skincare collections.</p>
-            <a href="https://github.io" target="_blank" style="display: inline-block; padding: 8px 16px; background: #db2777; color: white; text-decoration: none; border-radius: 6px; font-weight: bold;">View Live Website ↗</a>
-        </div>
-
-        <!-- Project 5: FlameOnePage -->
-        <div style="border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; background: #ffffff; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
-            <h3 style="margin-bottom: 8px; color: #0f172a;">🔥 FlameOnePage</h3>
-            <p style="font-size: 0.9rem; color: #475569; margin-bottom: 15px;">A sleek single-page business and creative portfolio template with smooth scrolling sections.</p>
-            <a href="https://github.io" target="_blank" style="display: inline-block; padding: 8px 16px; background: #ea580c; color: white; text-decoration: none; border-radius: 6px; font-weight: bold;">View Live Website ↗</a>
-        </div>
-
-        <!-- Project 6: Hotel Royal Stay -->
-        <div style="border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; background: #ffffff; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
-            <h3 style="margin-bottom: 8px; color: #0f172a;">🏨 Hotel Royal Stay</h3>
-            <p style="font-size: 0.9rem; color: #475569; margin-bottom: 15px;">A luxury resort booking website with interactive room selection and instant price calculation in JavaScript.</p>
-            <a href="https://github.io" target="_blank" style="display: inline-block; padding: 8px 16px; background: #b45309; color: white; text-decoration: none; border-radius: 6px; font-weight: bold;">View Live Website ↗</a>
-        </div>
-
-    </div>
+            const container = document.getElementById("projects-container");
+            projects.forEach(p => {
+                const liveUrl = "https://" + user + host + p.repo + "/";
+                container.innerHTML += `
+                    <div style="border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; background: #ffffff; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+                        <h3 style="margin-bottom: 8px; color: #0f172a;">${p.title}</h3>
+                        <p style="font-size: 0.9rem; color: #475569; margin-bottom: 15px;">${p.desc}</p>
+                        <a href="${liveUrl}" target="_blank" style="display: inline-block; padding: 8px 16px; background: ${p.color}; color: white; text-decoration: none; border-radius: 6px; font-weight: bold;">View Live Website ↗</a>
+                    </div>
+                `;
+            });
+        })();
+    </script>
 </section>
+
 
       
     </main>
