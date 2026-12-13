@@ -1,31 +1,22 @@
-# 🚀 Nikita's Interactive 3D Developer Portfolio
+# 🌟 Nikita's Coding, English & Korean Learning Hub
 
-Welcome to my personal portfolio repository! I am an 11th-grade student passionate about **Software Development, Web Design, and Python Programming**, with a dream to pursue higher studies in Computer Science in **South Korea** 🇰🇷.
+Hi! I'm **Nikita**, an 11th-grade Science student from Maharashtra, India. I am passionate about **Full-Stack Web Development, Python Programming, and learning the Korean Language**, with a goal to earn the **Global Korea Scholarship (GKS)** and study in South Korea! 🇰🇷✨
 
-## ✨ Features
-- **3D Tilt Effect:** Interactive cards using `VanillaTilt.js` with depth (`translateZ`) and glare effects.
-- **Modern Glassmorphism UI:** Sleek dark-mode aesthetic with animated background glow.
-- **Fully Responsive:** Works smoothly on mobile, tablet, and desktop screens.
+## 🔗 Live Portfolio & Web Projects
+Click on the links below to explore my live websites hosted on GitHub Pages:
 
-## 🛠️ Technologies Used
-- **Frontend:** HTML5, CSS3 (Keyframes & Flexbox/Grid), JavaScript (ES6+)
-- **Library:** VanillaTilt.js (for 3D perspective interactions)
-- **Tools:** Git, GitHub, VS Code
+1. **🌟 Main Learning Hub & Portfolio:** [Visit Live](https://github.io)
+2. **🌿 Niki's Mehndi Art:** [Visit Live](https://github.io)
+3. **⚡ NexaCart Online Store:** [Visit Live](https://github.io)
+4. **🌿 AuraMart Lifestyle Store:** [Visit Live](https://github.io)
+5. **🌸 VogueVibe Fashion Hub:** [Visit Live](https://github.io)
+6. **🔥 FlameOnePage Template:** [Visit Live](https://github.io)
+7. **🏨 Hotel Royal Stay:** [Visit Live](https://github.io)
 
-## 📂 Folder Structure
-```text
-my-protfolio/
-│
-├── index.html      # Main structure of the portfolio
-├── style.css       # Styling, animations, and 3D card depth
-└── README.md       # Project documentation
-```
-
-## 🌐 How to View Live
-1. Open this repository on GitHub.
-2. Go to **Settings > Pages**.
-3. Under **Branch**, select `main` and click **Save**.
-4. Your live website link will appear at the top!
+## 🛠️ Skills & Tools
+- **Web Development:** HTML5, CSS3, JavaScript (DOM Manipulation & Dynamic Calculations)
+- **Programming:** Python (Variables, Lists, Tuples & Logic)
+- **Languages:** Marathi, Hindi, English, Korean (Hangul)
 
 ---
-*Created with dedication by Nikita • Learning & Building Every Day* 💻✨
+*Designed & Coded with dedication by **Nikita** 💻🚀*
