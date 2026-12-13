@@ -5,13 +5,13 @@ Hi! I'm **Nikita**, an 11th-grade Science student from Maharashtra, India. I am 
 ## 🔗 Live Portfolio & Web Projects
 Click on the links below to explore my live websites hosted on GitHub Pages:
 
-1. **🌟 Main Learning Hub & Portfolio:** [Visit Live](https://github.io)
-2. **🌿 Niki's Mehndi Art:** [Visit Live](https://github.io)
-3. **⚡ NexaCart Online Store:** [Visit Live](https://github.io)
-4. **🌿 AuraMart Lifestyle Store:** [Visit Live](https://github.io)
-5. **🌸 VogueVibe Fashion Hub:** [Visit Live](https://github.io)
-6. **🔥 FlameOnePage Template:** [Visit Live](https://github.io)
-7. **🏨 Hotel Royal Stay:** [Visit Live](https://github.io)
+1. **🌟 Main Learning Hub & Portfolio:** https://github.io
+2. **🌿 Niki's Mehndi Art:** https://github.io
+3. **⚡ NexaCart Online Store:** https://github.io
+4. **🌿 AuraMart Lifestyle Store:** https://github.io
+5. **🌸 VogueVibe Fashion Hub:** https://github.io
+6. **🔥 FlameOnePage Template:** https://github.io
+7. **🏨 Hotel Royal Stay:** https://github.io
 
 ## 🛠️ Skills & Tools
 - **Web Development:** HTML5, CSS3, JavaScript (DOM Manipulation & Dynamic Calculations)
